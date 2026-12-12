@@ -7,6 +7,7 @@ Welcome to my Power BI portfolio! This folder showcases my Power BI dashboard pr
 I have professional experience developing and maintaining Power BI dashboards for business reporting and performance analysis.
 
 My experience includes:
+
 - Connecting and working with data from Snowflake and other data sources.
 - Cleaning and transforming data using Power Query.
 - Creating DAX measures for business calculations and KPIs.
@@ -31,13 +32,29 @@ My experience includes:
 
 **Tool:** Microsoft Power BI
 
-**Project Files:** [World Happiness Project](World%20Happiness/)
+**Project Files:** [World Happiness Project](https://github.com/RohithUmigadde/Data-Engineering-Analytics-Portfolio/tree/main/Power-BI/World%20Happiness)
 
 This project contains the Power BI report and semantic model files.
 
 More project details, dashboard screenshots, and analysis findings will be added as the project documentation is completed.
 
-### Upcoming Projects
+### 2. UPI Transaction Analysis Dashboard
+
+**Project:** UPI Transaction Analysis
+
+**Tool:** Microsoft Power BI
+
+**Domain:** Digital Payments
+
+**Project Files:** [UPI Report Project](https://github.com/RohithUmigadde/Data-Engineering-Analytics-Portfolio/tree/main/Power-BI/UPI%20Report)
+
+This project showcases a Power BI dashboard developed to explore and visualize UPI transaction data.
+
+The project demonstrates data preparation, transformation, and interactive reporting using Power BI.
+
+More details, dashboard screenshots, key metrics, and analysis findings will be added as the project documentation is expanded.
+
+## Upcoming Projects
 
 Additional Power BI dashboard projects will be added to this portfolio.
 
@@ -56,11 +73,15 @@ Power-BI/
 │
 ├── README.md
 │
-└── World Happiness/
-    ├── World Happiness.pbip
-    ├── World Happiness.Report/
-    ├── World Happiness.SemanticModel/
-    └── .gitignore
+├── World Happiness/
+│   ├── World Happiness.pbip
+│   ├── World Happiness.Report/
+│   ├── World Happiness.SemanticModel/
+│   └── .gitignore
+│
+└── UPI Report/
+    ├── README.md
+    └── UPI Report.pbix
 ```
 
 ---
