@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["UPI_Transaction"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table UPI_Transaction
+ref table DateTableTemplate_2c8540dc-84de-49fe-b0d3-b14087449c63
+ref table LocalDateTable_dde7541d-6c36-4868-a712-1122796bb23d
+
+ref cultureInfo en-US
+

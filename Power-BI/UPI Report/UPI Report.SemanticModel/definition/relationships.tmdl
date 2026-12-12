@@ -1,0 +1,5 @@
+relationship 5ddc9141-b885-4660-ae27-5ec2178b1097
+	joinOnDateBehavior: datePartOnly
+	fromColumn: UPI_Transaction.TransactionDate
+	toColumn: LocalDateTable_dde7541d-6c36-4868-a712-1122796bb23d.Date
+

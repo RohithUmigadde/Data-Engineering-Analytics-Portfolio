@@ -1,0 +1,210 @@
+table UPI_Transaction
+	lineageTag: b800b191-a805-411b-94b6-cdd07980ddcd
+
+	column TransactionID
+		dataType: string
+		lineageTag: 2637054a-5065-4c2d-9ef1-ec535e36daff
+		summarizeBy: none
+		sourceColumn: TransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8d249d9-4dea-4e82-8e79-33ebd3d14bff
+		summarizeBy: none
+		sourceColumn: TransactionDate
+
+		variation Variation
+			isDefault
+			relationship: 5ddc9141-b885-4660-ae27-5ec2178b1097
+			defaultHierarchy: LocalDateTable_dde7541d-6c36-4868-a712-1122796bb23d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Amount
+		dataType: double
+		formatString: #,0
+		lineageTag: b41de323-3a79-49f3-abb2-98bc3c0fd75c
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column BankNameSent
+		dataType: string
+		lineageTag: 2b3c257b-2cd1-4179-8771-0d0787ffccaf
+		summarizeBy: none
+		sourceColumn: BankNameSent
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankNameReceived
+		dataType: string
+		lineageTag: 911d0de5-1640-43ca-8ea8-1631c7695b38
+		summarizeBy: none
+		sourceColumn: BankNameReceived
+
+		annotation SummarizationSetBy = Automatic
+
+	column RemainingBalance
+		dataType: double
+		formatString: #,0
+		lineageTag: d17aa610-a1e9-472b-9157-b680aa5065d0
+		summarizeBy: sum
+		sourceColumn: RemainingBalance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column City
+		dataType: string
+		lineageTag: 9f55013c-505b-4f97-b5c7-bf01fc6bf689
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 7f1583fd-f420-419a-ada6-8e66f1c3c5d6
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionType
+		dataType: string
+		lineageTag: ea019461-b45c-4a26-8ba0-db6eb3dc28f7
+		summarizeBy: none
+		sourceColumn: TransactionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 8b63afd7-fcb0-4928-9cd0-feadcd13c89d
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 669bbd01-2ede-4288-bcca-7824eacaedc4
+		summarizeBy: none
+		sourceColumn: TransactionTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column DeviceType
+		dataType: string
+		lineageTag: 445640b2-2899-4151-9ee2-e43c601e3767
+		summarizeBy: none
+		sourceColumn: DeviceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: 85c0680d-f6c8-4228-af28-772220d79aec
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column MerchantName
+		dataType: string
+		lineageTag: 9bbf663b-9ef9-4630-aa54-fcd48189cc08
+		summarizeBy: none
+		sourceColumn: MerchantName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Purpose
+		dataType: string
+		lineageTag: 71585dcf-0043-4c71-8842-1ce4eb2ddd9a
+		summarizeBy: none
+		sourceColumn: Purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerAge
+		dataType: int64
+		formatString: 0
+		lineageTag: 9aceb8c7-63ae-4f76-b547-d2a972e8ab50
+		summarizeBy: sum
+		sourceColumn: CustomerAge
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMode
+		dataType: string
+		lineageTag: 3e86d202-d0d8-4507-a6de-2ca0fbd94c3e
+		summarizeBy: none
+		sourceColumn: PaymentMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 61ce4658-52a2-47e9-9022-ae72034026da
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerAccountNumber
+		dataType: string
+		lineageTag: fc4ab093-4b19-4ccc-8cef-2a8df19a53e6
+		summarizeBy: none
+		sourceColumn: CustomerAccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MerchantAccountNumber
+		dataType: string
+		lineageTag: ac11d68b-dbad-4524-824e-9a879f4f3b72
+		summarizeBy: none
+		sourceColumn: MerchantAccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Groups' =
+			IF(UPI_Transaction[CustomerAge]<=25, "A1",
+			IF(UPI_Transaction[CustomerAge]<=35, "A2",
+			"A3"))
+		lineageTag: 39042c87-ffd0-43e3-9071-357724804407
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UPI_Transaction = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\RohithKumar\OneDrive\Documents\Data Analyst\Power BI\UPI_Transactions.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"TransactionID", type text}, {"TransactionDate", type date}, {"Amount", type number}, {"BankNameSent", type text}, {"BankNameReceived", type text}, {"RemainingBalance", type number}, {"City", type text}, {"Gender", type text}, {"TransactionType", type text}, {"Status", type text}, {"TransactionTime", type datetime}, {"DeviceType", type text}, {"PaymentMethod", type text}, {"MerchantName", type text}, {"Purpose", type text}, {"CustomerAge", Int64.Type}, {"PaymentMode", type text}, {"Currency", type text}, {"CustomerAccountNumber", Int64.Type}, {"MerchantAccountNumber", Int64.Type}}, "en-US"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Changed column type", {{"TransactionTime", type text}}, "en-IN"), "TransactionTime", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, true), {"TransactionTime.1", "TransactionTime.2"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"TransactionTime.1", type date}, {"TransactionTime.2", type time}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"TransactionTime.1"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"TransactionTime.2", "TransactionTime"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"CustomerAccountNumber", type text}, {"MerchantAccountNumber", type text}})
+				in
+				  #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
