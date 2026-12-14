@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "54a9c79c10d5b093ce78",
+  "displayName": "Clustered Bar Chart",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "b781ef9f56668e9712b8",
+  "position": {
+    "x": 1033.5551176538775,
+    "y": 52.078358641474445,
+    "z": 4000,
+    "height": 134.86959545612612,
+    "width": 210.98411962443492,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Table 2"
+                    }
+                  },
+                  "Property": "DATEDIFF Function"
+                }
+              },
+              "queryRef": "Measures Table 2.DATEDIFF Function",
+              "nativeQueryRef": "DATEDIFF Function"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measures Table 2"
+                  }
+                },
+                "Property": "DATEDIFF Function"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0a213c4e4b0de133ba01",
+  "displayName": "Scatter Plot",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
