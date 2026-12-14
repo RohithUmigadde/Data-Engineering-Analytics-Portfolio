@@ -1,0 +1,45 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Sales","UPI","Leads","StudentDetails1","Transpose","Pivot","Unpivot","AddTransformColumns","Measures Table 1","Measures Table 2","InsuranceData","InsuranceCustomerFeedbacks"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Sales
+ref table DateTableTemplate_5cdec174-dec1-4c50-9087-caecced29d93
+ref table LocalDateTable_3e1f9809-332e-4e6c-81e6-5138f5702064
+ref table LocalDateTable_838b6274-2941-43b3-b75f-83e716434961
+ref table Leads
+ref table UPI
+ref table StudentDetails1
+ref table Transpose
+ref table Unpivot
+ref table Pivot
+ref table LocalDateTable_ce6455ad-2449-4ea0-94c5-55883400baec
+ref table AddTransformColumns
+ref table 'Date Table'
+ref table LocalDateTable_181c746c-654d-4ab4-babb-0496f2b17192
+ref table 'Measures Table 1'
+ref table 'Calculated Table'
+ref table LocalDateTable_74e86de4-a655-42fa-91de-3ebefc468a17
+ref table 'Measures Table 2'
+ref table 'Calendar Table'
+ref table LocalDateTable_886d8537-f4ec-49da-b0d7-30918307dcec
+ref table InsuranceData
+ref table LocalDateTable_08d4944b-9a3b-4ed0-869b-c6e46db4ceab
+ref table LocalDateTable_25b252cf-408d-4e9f-9897-6c2e7c81f369
+ref table InsuranceCustomerFeedbacks
+
+ref role 'Travel Role'
+ref role 'Health Role'
+
+ref cultureInfo en-US
+

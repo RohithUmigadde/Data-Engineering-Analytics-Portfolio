@@ -1,0 +1,52 @@
+table 'Calendar Table'
+	lineageTag: ce6d5ab5-c2d0-4a98-9c24-1f771c0a57a5
+
+	measure 'Total MTD' = TOTALMTD(SUM('Calendar Table'[Profit]), 'Calendar Table'[Date].[Date])
+		formatString: 0
+		lineageTag: f4dfe083-8e2b-4fdb-b901-155653c7fc90
+
+	measure 'Total QTD' = TOTALQTD(SUM('Calendar Table'[Profit]), 'Calendar Table'[Date].[Date])
+		formatString: 0
+		lineageTag: 2c50b15a-ae96-484d-824d-4c29374f62ce
+
+	measure 'Total YTD' = TOTALYTD(SUM('Calendar Table'[Profit]), 'Calendar Table'[Date].[Date])
+		formatString: 0
+		lineageTag: 91532e92-2a0c-4a51-bc97-81713b7d50e0
+
+	measure 'SPLY Total Profit' = CALCULATE(SUM('Calendar Table'[Profit]), SAMEPERIODLASTYEAR('Calendar Table'[Date].[Date]))
+		formatString: 0
+		lineageTag: 7fe98e74-3362-447d-8804-b957467e09cc
+
+	measure 'SPLY Total YTD' = CALCULATE([Total YTD], SAMEPERIODLASTYEAR('Calendar Table'[Date].[Date]))
+		formatString: 0
+		lineageTag: 60a4a4bc-b4f3-4486-9828-87dc27979690
+
+	column Date
+		formatString: Long Date
+		lineageTag: a7309aab-75b0-43e3-9799-c31530fb8e07
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: c180fcd5-3f1d-43f6-987e-495e8381be83
+			defaultHierarchy: LocalDateTable_886d8537-f4ec-49da-b0d7-30918307dcec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Profit = RANDBETWEEN(1, 10)
+		formatString: 0
+		lineageTag: e28766a6-546c-4cc6-8f20-c175cd95e973
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calendar Table' = calculated
+		mode: import
+		source = CALENDAR(DATE(2022, 01, 01), DATE(2025, 12, 31))
+
+	annotation PBI_Id = 1d48d46c27304c1086bef2837e184aa9
+

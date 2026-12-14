@@ -1,0 +1,169 @@
+table InsuranceData
+	lineageTag: 9d00130d-6207-4b17-a610-f66bf5898ea0
+
+	column PolicyNumber
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: c31e618f-fec3-4111-88f5-5242332f53f8
+		summarizeBy: sum
+		sourceColumn: PolicyNumber
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column CustomerID
+		dataType: string
+		lineageTag: d0fdc5cf-7897-4040-8132-655ba1f6ddc7
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: bef9b001-1809-4906-8771-dd082d2f5185
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 98ce1f9f-f876-4bb9-9336-788c86230e61
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyType
+		dataType: string
+		lineageTag: c98c2b27-f9e1-4285-aaa9-f9825845cad2
+		summarizeBy: none
+		sourceColumn: PolicyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dedffe67-8a59-4d3d-a4d1-509970269198
+		summarizeBy: none
+		sourceColumn: PolicyStartDate
+
+		variation Variation
+			isDefault
+			relationship: 49af8960-0295-4c33-bf19-269939a86978
+			defaultHierarchy: LocalDateTable_08d4944b-9a3b-4ed0-869b-c6e46db4ceab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PolicyEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a6bb947f-1fe9-4fb0-9300-d81266ed092c
+		summarizeBy: none
+		sourceColumn: PolicyEndDate
+
+		variation Variation
+			isDefault
+			relationship: 1e468ea7-b73d-4c6c-b6b9-8fbbee00901e
+			defaultHierarchy: LocalDateTable_25b252cf-408d-4e9f-9897-6c2e7c81f369.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PremiumAmount
+		dataType: double
+		lineageTag: 2e16e823-593c-4128-a2fe-33b76c76c982
+		summarizeBy: sum
+		sourceColumn: PremiumAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CoverageAmount
+		dataType: double
+		lineageTag: 2d4137ae-8b3b-4369-a38e-e3a7752b44ea
+		summarizeBy: sum
+		sourceColumn: CoverageAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClaimNumber
+		dataType: string
+		lineageTag: 371efced-309f-42ae-b876-bb3dd6aa0413
+		summarizeBy: none
+		sourceColumn: ClaimNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimDate
+		dataType: string
+		lineageTag: 068103bb-d39a-451f-a951-84d282c3ad75
+		summarizeBy: none
+		sourceColumn: ClaimDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimAmount
+		dataType: double
+		lineageTag: 7f5d9cb7-5620-49eb-9ef2-af4bd13856b2
+		summarizeBy: sum
+		sourceColumn: ClaimAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClaimStatus
+		dataType: string
+		lineageTag: ca2a444d-159b-450f-9c84-f043107b5fec
+		summarizeBy: none
+		sourceColumn: ClaimStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 1de52b6a-8801-44f9-934c-55d003e7356d
+		summarizeBy: none
+		sourceColumn: Age Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Active/Inactive
+		dataType: string
+		lineageTag: 66fcdb19-5854-4ab4-9c27-8a99ed7c7b4d
+		summarizeBy: none
+		sourceColumn: Active/Inactive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InsuranceData = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("DESKTOP-RLBG036"),
+				  #"Navigation 1" = Source{[Name = "InsuransceDB"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "InsuranceData"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(#"Navigation 2", each true),
+				    #"Sorted Rows" = Table.Sort(#"Filtered Rows",{{"Age", Order.Ascending}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Sorted Rows", "Age Group", each if [Age] <= 24 then "Young Adult" else if [Age] <= 60 then "Adult" else "Elder"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Age Group", type text}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Changed Type", "Active/Inactive", each if [PolicyEndDate] <= #date(2024, 12, 10) then "Inactive" else "Active"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"Active/Inactive", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

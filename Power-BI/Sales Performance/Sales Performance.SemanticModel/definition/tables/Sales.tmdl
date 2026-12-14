@@ -1,0 +1,230 @@
+table Sales
+	lineageTag: ebee607d-6d0e-48be-b726-a9f9857d40d3
+
+	measure 'Minimum Value' = 0.1*SUM(Sales[Sales])
+		lineageTag: 742c4e95-1230-4de5-be2d-24d70678aacf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maximum Value' = 0.25*SUM(Sales[Sales])
+		lineageTag: 4a463a60-823e-4af3-8d41-198534408a41
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Target Value' = 0.15 * SUM(Sales[Sales])
+		lineageTag: d2fb5093-c139-47e5-b5e0-c904769bf052
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Target KPI' = 20000
+		formatString: 0
+		lineageTag: 0fd76df1-64dc-4d5f-8dba-c447834798fe
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 903d49e9-9e2b-490a-b5f4-f05f4625db63
+		summarizeBy: count
+		sourceColumn: Row ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 966f1a13-9be1-424f-b1b3-dfca24c1bf07
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5bf7b323-9741-42e3-845f-06d741afec7e
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: df137936-ff9c-4c41-8b85-237564b202dd
+			defaultHierarchy: LocalDateTable_3e1f9809-332e-4e6c-81e6-5138f5702064.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: df533479-bbec-46da-a923-940351b37d6c
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		variation Variation
+			isDefault
+			relationship: 073f3fa0-8d0b-461d-8f22-7aa5afbbd1ab
+			defaultHierarchy: LocalDateTable_838b6274-2941-43b3-b75f-83e716434961.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 9e2d444f-412c-4a8d-863c-fd0121fdffb9
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: a720f2a2-a49b-45d3-9857-495ac427af93
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: c0da9570-44f3-42ff-8465-d29c4a2b23d2
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 28ffe455-2282-4c50-9866-7dfb52ab46d8
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 5a43a816-0454-45e3-9a38-437e452369e4
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 79c00c9e-38b1-4acf-a4d3-c33781366ba8
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 3af77deb-a5a5-4560-8929-c0f4a9fcb371
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: eac2e0da-3274-4ece-94a7-af76bf5adaef
+		summarizeBy: count
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: d7cc8b99-4bad-485b-ae7c-73661a6304bd
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: d67268ca-dfa6-4c4d-8e62-0f0e65f3b951
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: ee2114e9-f32c-434e-acb2-da4063195be6
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 0cb622ba-c9e1-4afc-b120-35cd33ad9219
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 99d93dd7-f01b-404f-a41e-c02983ee626f
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 0f9420eb-9027-4b8f-bced-4f93c1b3d7b8
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 32f039ee-40aa-46d3-8e74-1f36bf296377
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: int64
+		formatString: 0
+		lineageTag: a030e0d1-75f0-476a-aaaa-8f6427914ef2
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: double
+		lineageTag: a3986e24-90a0-4693-a3f2-cf1000772039
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\RohithKumar\OneDrive\Documents\Data Analyst\Power BI\DV_Sales_Data.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", Int64.Type}, {"Profit", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

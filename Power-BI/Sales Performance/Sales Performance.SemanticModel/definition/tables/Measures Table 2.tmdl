@@ -1,0 +1,42 @@
+table 'Measures Table 2'
+	lineageTag: bc2492a3-b8aa-41be-8288-01b2e0662c19
+
+	measure 'Calculate Fun' = CALCULATE(SUM('Date Table'[Month Number]), 'Date Table'[Month Short Name] = "DEC")
+		formatString: 0
+		lineageTag: 7d720ab2-ff1a-4703-85a8-9624106a0e03
+
+	measure 'AND Function' = AND(5>12, 7>3)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e3c12e1f-69a0-47a8-9e76-02f338c09cf8
+
+	measure 'OR Function' = OR(5<8, 8>9)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 684e0407-6b64-4d0e-b21b-f3155fc6a323
+
+	measure 'NOT Function' = NOT([AND Function])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 94097a77-69fa-4f1e-b66a-ecbc9b123156
+
+	measure 'IF Function' = IF(5>2, TRUE(), FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5422ddb9-a0d7-4a07-88dd-98bb300bd290
+
+	measure 'DATEDIFF Function' = DATEDIFF(DATE(2022, 01, 01), DATE(2024, 01, 01), MONTH)
+		formatString: 0
+		lineageTag: 23e0424a-f4b5-4c55-bf01-15461b7acc34
+
+	partition 'Measures Table 2' = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

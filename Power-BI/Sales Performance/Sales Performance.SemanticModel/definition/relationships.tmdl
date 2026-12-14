@@ -1,0 +1,40 @@
+relationship df137936-ff9c-4c41-8b85-237564b202dd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.'Order Date'
+	toColumn: LocalDateTable_3e1f9809-332e-4e6c-81e6-5138f5702064.Date
+
+relationship 073f3fa0-8d0b-461d-8f22-7aa5afbbd1ab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.'Ship Date'
+	toColumn: LocalDateTable_838b6274-2941-43b3-b75f-83e716434961.Date
+
+relationship 9d24e0de-1758-47d6-ab32-d05ee84e8be2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: UPI.'Date (dd/mm/yyyy)'
+	toColumn: LocalDateTable_ce6455ad-2449-4ea0-94c5-55883400baec.Date
+
+relationship 102dc765-e7e8-47c1-bc41-97a55be7989d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Date Table'.'Date Column'
+	toColumn: LocalDateTable_181c746c-654d-4ab4-babb-0496f2b17192.Date
+
+relationship a2e19fbb-8c7e-4552-bb2d-5c0f4ee57b80
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calculated Table'.'Date Column'
+	toColumn: LocalDateTable_74e86de4-a655-42fa-91de-3ebefc468a17.Date
+
+relationship c180fcd5-3f1d-43f6-987e-495e8381be83
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calendar Table'.Date
+	toColumn: LocalDateTable_886d8537-f4ec-49da-b0d7-30918307dcec.Date
+
+relationship 49af8960-0295-4c33-bf19-269939a86978
+	joinOnDateBehavior: datePartOnly
+	fromColumn: InsuranceData.PolicyStartDate
+	toColumn: LocalDateTable_08d4944b-9a3b-4ed0-869b-c6e46db4ceab.Date
+
+relationship 1e468ea7-b73d-4c6c-b6b9-8fbbee00901e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: InsuranceData.PolicyEndDate
+	toColumn: LocalDateTable_25b252cf-408d-4e9f-9897-6c2e7c81f369.Date
+

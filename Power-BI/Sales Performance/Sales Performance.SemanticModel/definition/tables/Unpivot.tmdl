@@ -1,0 +1,44 @@
+table Unpivot
+	lineageTag: a293c436-7eaf-4a37-8c7b-37e0659246ad
+
+	column Items
+		dataType: string
+		lineageTag: 3fbece5d-af73-4bbc-a0f5-debb0251d633
+		summarizeBy: none
+		sourceColumn: Items
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute
+		dataType: string
+		lineageTag: a226b5d9-ae84-4453-8cfd-3c3e73f5dcf7
+		summarizeBy: none
+		sourceColumn: Attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: 4aa72f7a-b43e-4f98-a46d-686df69af44b
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Unpivot = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\RohithKumar\OneDrive\Documents\Data Analyst\Power BI\Unpivot.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Items", type text}, {"Jan", Int64.Type}, {"Feb", Int64.Type}, {"Mar", Int64.Type}}, "en-US"),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Changed column type", {"Items"}, "Attribute", "Value")
+				in
+				  #"Unpivoted Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

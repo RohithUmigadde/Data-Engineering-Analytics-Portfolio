@@ -1,0 +1,44 @@
+table Transpose
+	lineageTag: d97cf4e8-56d3-40bd-a25d-4b03e5a6a913
+
+	column Column1
+		dataType: string
+		lineageTag: e01d9263-5074-43f6-8212-925751f1f63e
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 0bd2c289-c78a-41df-abb0-27ee39fcb8ea
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 7e07c063-0781-4ce4-8eb1-e23b8848c8b7
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Transpose = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\RohithKumar\OneDrive\Documents\Data Analyst\Power BI\Transpose.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ID", Int64.Type}, {"Marks", Int64.Type}, {"Student", type text}}, "en-US"),
+				    #"Transposed Table" = Table.Transpose(#"Changed column type"),
+				    #"Transposed Table1" = Table.Transpose(#"Transposed Table")
+				in
+				  #"Transposed Table1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

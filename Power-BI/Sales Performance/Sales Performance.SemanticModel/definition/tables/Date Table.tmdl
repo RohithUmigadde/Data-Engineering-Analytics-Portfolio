@@ -1,0 +1,94 @@
+table 'Date Table'
+	lineageTag: 2c41f05d-99e0-4037-87e3-b3685047703c
+
+	column 'Date Column'
+		formatString: dd mmmm yyyy
+		lineageTag: 854b3edb-7aab-498f-8a98-980f24b5c42e
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 102dc765-e7e8-47c1-bc41-97a55be7989d
+			defaultHierarchy: LocalDateTable_181c746c-654d-4ab4-babb-0496f2b17192.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Month Number' = MONTH('Date Table'[Date Column].[Date])
+		formatString: 0
+		lineageTag: 7825014a-5364-42df-8c10-af8859893648
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday = WEEKDAY('Date Table'[Date Column].[Date], 1)
+		formatString: 0
+		lineageTag: a5417e23-a000-4fd6-8b01-448bd39c7ad5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weeknum = WEEKNUM('Date Table'[Date Column].[Date], 1)
+		formatString: 0
+		lineageTag: 2e554056-1926-4f2b-9200-f079e9a2b612
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short Name' = FORMAT('Date Table'[Date Column].[Date], "MMM")
+		lineageTag: f9abab58-d41c-4dc4-876f-96b904d34501
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Full Name' = FORMAT('Date Table'[Date Column].[Date], "MMMM")
+		lineageTag: f5c18c51-3e22-4f60-af90-bc457d108e52
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Short Name' = FORMAT('Date Table'[Date Column].[Date], "DDD")
+		lineageTag: 06f6bcba-a02c-47e3-9268-f50688f51d17
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Full Name' = FORMAT('Date Table'[Date Column].[Date], "DDDD")
+		lineageTag: 778c2a5f-2e78-4b3d-9ac5-a29cea18395c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Con1 = CONCATENATE(CONCATENATE('Date Table'[Month Short Name], "-"), 'Date Table'[Weekday Short Name])
+		lineageTag: be4418a5-fb97-43c7-b996-a1222e8deaa6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Left Fun' = LEFT('Date Table'[Month Full Name], 3)
+		lineageTag: b02d5cd7-ee48-4a73-8b76-7b3f984f0d77
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Length = LEN('Date Table'[Month Full Name])
+		formatString: 0
+		lineageTag: d8619fdb-7641-4a81-860f-1f5014f34654
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mid Fun' = MID('Date Table'[Month Full Name], 1 , 3)
+		lineageTag: 3e2cb3e3-33b6-4103-9dbb-025c65510583
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Table' = calculated
+		mode: import
+		source = CALENDAR(DATE(2022, 01, 01), DATE(2023, 01, 01))
+
+	annotation PBI_Id = bfb8bb25170145d3b4940305c75c05ab
+

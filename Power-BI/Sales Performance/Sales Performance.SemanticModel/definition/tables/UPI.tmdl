@@ -1,0 +1,120 @@
+table UPI
+	lineageTag: f6375c7e-7d05-4387-a4ed-9f231656ece6
+
+	column 'Sent From Bank'
+		dataType: string
+		lineageTag: bdef4938-a691-434c-ad54-aeb5a6636438
+		summarizeBy: none
+		sourceColumn: Sent From Bank
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: dcd5ba9d-b31f-495a-bb95-4462e4a03c26
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date (dd/mm/yyyy)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9d4e39aa-cfd3-45e0-9e0f-56179d184084
+		summarizeBy: none
+		sourceColumn: Date (dd/mm/yyyy)
+
+		variation Variation
+			isDefault
+			relationship: 9d24e0de-1758-47d6-ab32-d05ee84e8be2
+			defaultHierarchy: LocalDateTable_ce6455ad-2449-4ea0-94c5-55883400baec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Time
+		dataType: string
+		lineageTag: acedac7f-6e24-4e60-944d-5483d4321f12
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction (thousands)'
+		dataType: double
+		lineageTag: 89f386eb-c424-4414-9fde-55066955a103
+		summarizeBy: sum
+		sourceColumn: Transaction (thousands)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: b8e38738-7de1-491c-957b-87188fe58db0
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 8e676c5e-d67b-4616-8e06-6d12cc2fd35b
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bank Received '
+		dataType: string
+		lineageTag: c7738136-261f-4966-9a4b-babd202fc9d9
+		summarizeBy: none
+		sourceColumn: "Bank Received "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Balance (thousands)'
+		dataType: double
+		lineageTag: 58dda9ce-57da-424a-80b8-e2a4749d01f8
+		summarizeBy: sum
+		sourceColumn: Balance (thousands)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 182a6372-9aad-4ef2-ac30-79169c1f6468
+		summarizeBy: count
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Groups'
+		dataType: string
+		lineageTag: 6ecf8a8b-04f1-4cd6-befd-24361af10069
+		summarizeBy: none
+		sourceColumn: Age Groups
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UPI = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\RohithKumar\OneDrive\Documents\Data Analyst\Power BI\UPI_Data.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Date (dd/mm/yyyy)", type date}, {"Time", type text}, {"Transaction (thousands)", type number}, {"Sent From Bank", type text}, {"City", type text}, {"Age", Int64.Type}, {"Gender", type text}, {"Bank Received ", type text}, {"Balance (thousands)", type number}, {"Customer ID", Int64.Type}, {"Age Groups", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,73 @@
+table Pivot
+	lineageTag: 6f1ce510-5cf2-4481-b6d8-bcdf240bc601
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: d46d9cad-51f7-4a4e-87b5-0750d70cc408
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: int64
+		formatString: 0
+		lineageTag: 6614f95b-d251-4029-a2e4-c1aa327e7be4
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jan
+		dataType: int64
+		formatString: 0
+		lineageTag: 27fe7af5-6284-47ef-9cac-6b2be32c597e
+		summarizeBy: sum
+		sourceColumn: Jan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Feb
+		dataType: int64
+		formatString: 0
+		lineageTag: d724f438-d7ba-4d57-9036-57de41ab31b2
+		summarizeBy: sum
+		sourceColumn: Feb
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mar
+		dataType: int64
+		formatString: 0
+		lineageTag: c4b98fde-374e-470b-972f-1270af6070f4
+		summarizeBy: sum
+		sourceColumn: Mar
+
+		annotation SummarizationSetBy = Automatic
+
+	column Apr
+		dataType: int64
+		formatString: 0
+		lineageTag: 959fc3bb-de72-4d6a-940c-d8afd2082f16
+		summarizeBy: sum
+		sourceColumn: Apr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pivot = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\RohithKumar\OneDrive\Documents\Data Analyst\Power BI\Pivot.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Day", Int64.Type}, {"Profit", Int64.Type}, {"Month", type text}, {"Sales", Int64.Type}}, "en-US"),
+				    #"Pivoted Column" = Table.Pivot(#"Changed column type", List.Distinct(#"Changed column type"[Month]), "Month", "Sales", List.Sum)
+				in
+				    #"Pivoted Column"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

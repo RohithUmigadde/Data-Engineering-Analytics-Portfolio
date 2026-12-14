@@ -1,0 +1,61 @@
+table 'Measures Table 1'
+	lineageTag: 9765f116-25a7-4531-8dd1-e1d8a534370c
+
+	measure 'SumX Fun' = SUMX(FILTER('Date Table', 'Date Table'[Month Short Name]="DEC"), 'Date Table'[Length])
+		formatString: 0
+		lineageTag: 8171fa6d-e995-411c-bd9c-22ef047e9aa4
+
+	measure 'Sum Fun' = SUM('Date Table'[Length])
+		formatString: 0
+		lineageTag: 0ef5421d-bf7e-4744-9b34-8dc7fc7c2a66
+
+	measure 'MinX Fun' = MINX(FILTER('Date Table', 'Date Table'[Month Short Name]="DEC"), 'Date Table'[Length])
+		formatString: 0
+		lineageTag: 70e78220-6cd4-457c-931c-418075886e6b
+
+	measure 'Min Fun' = MIN('Date Table'[Length])
+		formatString: 0
+		lineageTag: 5a0b402d-5b79-444a-bfb5-f29ffa4490fd
+
+	measure 'Avg Fun' = AVERAGE('Date Table'[Length])
+		lineageTag: 6d9a337c-c08c-4ad5-ac57-c7e78d95a601
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AvgX Fun' = AVERAGEX(FILTER('Date Table', OR ('Date Table'[Month Short Name] = "DEC", 'Date Table'[Month Short Name] = "NOV")), 'Date Table'[Month Number])
+		lineageTag: fe47e568-4d7c-47e2-88b2-80a78bef9aa7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Count Fun' = COUNT('Date Table'[Month Short Name])
+		formatString: 0
+		lineageTag: b2e62618-dfcb-4a14-9bae-fb88cf337d78
+
+	measure 'CountX Fun' = COUNTX(FILTER('Date Table', OR ('Date Table'[Month Short Name] = "JAN", 'Date Table'[Month Short Name] = "DEC")), 'Date Table'[Month Number])
+		formatString: 0
+		lineageTag: 8eb538ff-8973-4cf2-a95d-4fa82e9e1ec9
+
+	measure 'Product Fun' = PRODUCT('Date Table'[Month Number])
+		lineageTag: 1302e970-f6fc-4101-a83e-23f85df33b76
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ProductX Fun' = PRODUCTX(FILTER('Date Table', 'Date Table'[Month Short Name] = "JAN"), 'Date Table'[Month Number])
+		formatString: 0
+		lineageTag: 4c762d9e-c461-4cdd-a530-83a52b639b6a
+
+	partition 'Measures Table 1' = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

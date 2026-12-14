@@ -1,0 +1,115 @@
+table 'Calculated Table'
+	lineageTag: 0e30f70c-7841-494d-99c7-8eaac5dbdc60
+
+	column 'Date Column'
+		formatString: General Date
+		lineageTag: 1ef5d9d4-a862-4672-a494-e7d492c4c25e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Date Column]
+
+		variation Variation
+			isDefault
+			relationship: a2e19fbb-8c7e-4552-bb2d-5c0f4ee57b80
+			defaultHierarchy: LocalDateTable_74e86de4-a655-42fa-91de-3ebefc468a17.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: a2e6df60-e8f5-42ad-8d33-495b59f0b4f0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Date Table[Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		formatString: 0
+		lineageTag: 71441a83-0ccf-4506-8d9d-0c3d84cc5c79
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Date Table[Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weeknum
+		formatString: 0
+		lineageTag: 619997b1-dbb7-40a6-817e-fd3964844523
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Date Table[Weeknum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short Name'
+		lineageTag: db539624-fc0e-4b88-a508-c5f147bfa485
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Month Short Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Full Name'
+		lineageTag: 83a903df-ef22-4e4a-a4fa-cb1076e6b464
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Month Full Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Short Name'
+		lineageTag: b54c914b-64fa-4b1f-8d16-40566d99be48
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Weekday Short Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Full Name'
+		lineageTag: ffe6d2d4-2c47-4b69-9a91-dbd659c95641
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Weekday Full Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Con1
+		lineageTag: cb384b5d-2b79-4a6f-9f47-26db12219455
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Con1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Left Fun'
+		lineageTag: f66386c0-e974-4deb-912b-17d1ba9025f4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Left Fun]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Length
+		formatString: 0
+		lineageTag: ddfed0e7-ca63-4578-909f-2cb6ef1de9d7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Date Table[Length]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mid Fun'
+		lineageTag: 159399e6-7479-4d19-804a-383f386b2d6d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date Table[Mid Fun]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calculated Table' = calculated
+		mode: import
+		source = CALCULATETABLE('Date Table', 'Date Table'[Month Short Name] = "DEC", 'Date Table'[Weekday Short Name] = "FRI")
+
+	annotation PBI_Id = 5bee4f1546ad47abb942d40c57a259b3
+
