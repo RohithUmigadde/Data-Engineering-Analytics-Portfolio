@@ -26,6 +26,7 @@ I enjoy transforming raw data into meaningful insights that support business rep
 
 - [World Happiness Dashboard](Power-BI/World%20Happiness/) – Power BI project analyzing the World Happiness dataset.
 - [UPI Transaction Analysis Dashboard](Power-BI/UPI%20Report/) – Power BI project analyzing UPI transaction data through interactive dashboards.
+- [Sales Performance Dashboard](https://github.com/RohithUmigadde/Data-Engineering-Analytics-Portfolio/tree/main/Power-BI/Sales%20Performance) – Power BI project analyzing sales performance through interactive dashboards.
   
 More Power BI projects will be added as they are prepared for this portfolio.
 
@@ -54,6 +55,7 @@ Data-Engineering-Analytics-Portfolio/
 ├── Power-BI/
 │   └── World-Happiness/
 │   └── UPI-Report/
+│   └── Sales-Performance/
 │
 ├── Tableau/
 │
