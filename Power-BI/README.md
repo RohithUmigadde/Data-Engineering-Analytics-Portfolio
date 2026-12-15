@@ -54,9 +54,35 @@ The project demonstrates data preparation, transformation, and interactive repor
 
 More details, dashboard screenshots, key metrics, and analysis findings will be added as the project documentation is expanded.
 
-## Upcoming Projects
+### 3. Revenue Analysis Dashboard
 
-Additional Power BI dashboard projects will be added to this portfolio.
+**Project:** Revenue Analysis
+
+**Tool:** Microsoft Power BI
+
+**Domain:** Business Analytics
+
+**Project Files:** [Revenue Analysis Project](Revenue%20Analysis/)
+
+This project focuses on analyzing revenue data and presenting business insights through interactive Power BI visualizations.
+
+The dashboard demonstrates data preparation, transformation, and visualization techniques for revenue analysis.
+
+### 4. Sales Performance Dashboard
+
+**Project:** Sales Performance Analysis
+
+**Tool:** Microsoft Power BI
+
+**Domain:** Sales Analytics
+
+**Project Files:** [Sales Performance Project](Sales%20Analytics/)
+
+This project showcases a Power BI dashboard developed to analyze sales performance through interactive visualizations.
+
+The dashboard demonstrates the use of Power BI for sales data analysis, performance monitoring, and business reporting.
+
+More details, dashboard screenshots, key metrics, and analysis findings will be added as the project documentation is expanded.
 
 ## Professional Experience Highlights
 
@@ -74,14 +100,23 @@ Power-BI/
 ├── README.md
 │
 ├── World Happiness/
+│   ├── README.md
 │   ├── World Happiness.pbip
 │   ├── World Happiness.Report/
 │   ├── World Happiness.SemanticModel/
 │   └── .gitignore
 │
-└── UPI Report/
+├── UPI Report/
+│   ├── README.md
+│   └── UPI Report.pbix
+│
+├── Revenue Analysis/
+│   ├── README.md
+│   └── Revenue Analysis.pbix
+│
+└── Sales Analytics/
     ├── README.md
-    └── UPI Report.pbix
+    └── Sales Performance.pbix
 ```
 
 ---
