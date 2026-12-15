@@ -1,0 +1,15 @@
+relationship f3c37fac-d0e6-4d0a-8572-d5e6dc4938ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Employees.HireDate
+	toColumn: LocalDateTable_89e266ae-acf4-4240-98da-f90619d29e71.Date
+
+relationship 5bacdeed-2cad-43cd-ae71-b9d96f357d93
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.'Order Date'
+	toColumn: LocalDateTable_7e71f62c-d63d-47cb-80b3-61724e1c6aa1.Date
+
+relationship 71276f97-07a3-4f97-ae6b-c6a402f34e2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.'Ship Date'
+	toColumn: LocalDateTable_750ef76b-894e-4aa8-ade2-8dbb2636c7ea.Date
+

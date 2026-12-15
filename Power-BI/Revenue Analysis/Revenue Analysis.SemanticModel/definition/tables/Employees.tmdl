@@ -1,0 +1,85 @@
+table Employees
+	lineageTag: d425cdd0-08a5-43d7-9c92-4d1a67ef1bb5
+
+	column EmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 68ebcfff-992e-49ae-95a5-b8bb920b27ad
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: c41a07b8-17bf-4dbf-a14c-68db3933d8ec
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 515f83d5-d0e0-4ef6-b2bc-36816ef9f7d1
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: c4416a90-f868-4b51-8488-beca7916622d
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c538918-fc7e-4da0-9a14-81734a99b554
+		summarizeBy: count
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HireDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 89e55468-d132-4157-a71c-20578b359061
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		variation Variation
+			isDefault
+			relationship: f3c37fac-d0e6-4d0a-8572-d5e6dc4938ff
+			defaultHierarchy: LocalDateTable_89e266ae-acf4-4240-98da-f90619d29e71.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Salary
+		dataType: double
+		lineageTag: ed44149b-675e-4f78-8c56-28d802d71514
+		summarizeBy: sum
+		sourceColumn: Salary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Employees = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("DESKTOP-RLBG036"),
+				  #"Navigation 1" = Source{[Name = "testDB"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = Emp]}[Data]
+				in
+				  #"Navigation 2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

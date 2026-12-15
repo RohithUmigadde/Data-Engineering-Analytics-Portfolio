@@ -1,0 +1,7 @@
+expression Emp = "Employees" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0aecc2ca-a6a7-4525-aac8-5a3a1b29fd3b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
