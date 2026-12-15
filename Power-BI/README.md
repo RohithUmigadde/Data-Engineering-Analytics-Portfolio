@@ -32,11 +32,9 @@ My experience includes:
 
 **Tool:** Microsoft Power BI
 
-**Project Files:** [World Happiness Project](https://github.com/RohithUmigadde/Data-Engineering-Analytics-Portfolio/tree/main/Power-BI/World%20Happiness)
+**Project Files:** [World Happiness Project](World%20Happiness/)
 
 This project contains the Power BI report and semantic model files.
-
-More project details, dashboard screenshots, and analysis findings will be added as the project documentation is completed.
 
 ### 2. UPI Transaction Analysis Dashboard
 
@@ -46,29 +44,13 @@ More project details, dashboard screenshots, and analysis findings will be added
 
 **Domain:** Digital Payments
 
-**Project Files:** [UPI Report Project](https://github.com/RohithUmigadde/Data-Engineering-Analytics-Portfolio/tree/main/Power-BI/UPI%20Report)
+**Project Files:** [UPI Report Project](UPI%20Report/)
 
 This project showcases a Power BI dashboard developed to explore and visualize UPI transaction data.
 
 The project demonstrates data preparation, transformation, and interactive reporting using Power BI.
 
-More details, dashboard screenshots, key metrics, and analysis findings will be added as the project documentation is expanded.
-
-### 3. Revenue Analysis Dashboard
-
-**Project:** Revenue Analysis
-
-**Tool:** Microsoft Power BI
-
-**Domain:** Business Analytics
-
-**Project Files:** [Revenue Analysis Project](Revenue%20Analysis/)
-
-This project focuses on analyzing revenue data and presenting business insights through interactive Power BI visualizations.
-
-The dashboard demonstrates data preparation, transformation, and visualization techniques for revenue analysis.
-
-### 4. Sales Performance Dashboard
+### 3. Sales Performance Dashboard
 
 **Project:** Sales Performance Analysis
 
@@ -82,7 +64,19 @@ This project showcases a Power BI dashboard developed to analyze sales performan
 
 The dashboard demonstrates the use of Power BI for sales data analysis, performance monitoring, and business reporting.
 
-More details, dashboard screenshots, key metrics, and analysis findings will be added as the project documentation is expanded.
+### 4. Revenue Analysis Dashboard
+
+**Project:** Revenue Analysis
+
+**Tool:** Microsoft Power BI
+
+**Domain:** Business Analytics
+
+**Project Files:** [Revenue Analysis Project](Revenue%20Analysis/)
+
+This project focuses on analyzing revenue data and presenting business insights through interactive Power BI visualizations.
+
+The dashboard demonstrates data preparation, transformation, and visualization techniques for revenue analysis.
 
 ## Professional Experience Highlights
 
@@ -113,18 +107,18 @@ Power-BI/
 │   ├── UPI Report.SemanticModel/
 │   └── .gitignore
 │
-├── Revenue Analysis/
+├── Sales Performance/
 │   ├── README.md
-│   ├── Revenue Analysis.pbip
-│   ├── Revenue Analysis.Report/
-│   ├── Revenue Analysis.SemanticModel/
+│   ├── Sales Performance.pbip
+│   ├── Sales Performance.Report/
+│   ├── Sales Performance.SemanticModel/
 │   └── .gitignore
 │
-└── Sales Analytics/
+└── Revenue Analysis/
     ├── README.md
-    └── Sales Analysis.pbip
-    └── Sales Analysis.Report/
-    └── Sales Analysis.SemanticModel/
+    └── Revenue Analysis.pbip
+    └── Revenue Analysis.Report/
+    └── Revenue Analysis.SemanticModel/
     └── .gitignore
 ```
 
