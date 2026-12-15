@@ -108,15 +108,24 @@ Power-BI/
 │
 ├── UPI Report/
 │   ├── README.md
-│   └── UPI Report.pbix
+│   ├── UPI Report.pbip
+│   ├── UPI Report.Report/
+│   ├── UPI Report.SemanticModel/
+│   └── .gitignore
 │
 ├── Revenue Analysis/
 │   ├── README.md
-│   └── Revenue Analysis.pbix
+│   ├── Revenue Analysis.pbip
+│   ├── Revenue Analysis.Report/
+│   ├── Revenue Analysis.SemanticModel/
+│   └── .gitignore
 │
 └── Sales Analytics/
     ├── README.md
-    └── Sales Performance.pbix
+    └── Sales Analysis.pbip
+    └── Sales Analysis.Report/
+    └── Sales Analysis.SemanticModel/
+    └── .gitignore
 ```
 
 ---
